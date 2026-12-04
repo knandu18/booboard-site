@@ -43,7 +43,7 @@
 <div class="wrap hero">
   <div class="copy">
     <h1 class="h h1 kinetic" id="heroTitle" data-letters="catch" style="--k0:.2s">BooBoard works with no&nbsp;internet, no&nbsp;cloud, no <em>catch.</em></h1>
-    <div class="meta fade-up" style="--d:1.1s"><span>Version 1.2</span><span>Android 8 and newer</span><span>Open source</span><span>GPL-3.0</span></div>
+    <div class="meta fade-up" style="--d:1.1s"><span>Version 1.9</span><span>Android 8 and newer</span><span>Open source</span><span>GPL-3.0</span></div>
   </div>
 
   <!-- island scene: a girl on her phone under a tree, Boo keeps the internet cloud away -->
@@ -132,9 +132,10 @@
         <div class="vs-row" role="row" style="--r:1"><b role="rowheader">Predictions</b><span class="them" role="cell">Often made on a server</span><span class="us" role="cell">Made on your phone</span></div>
         <div class="vs-row" role="row" style="--r:2"><b role="rowheader">Voice typing</b><span class="them" role="cell">Usually sent to a server</span><span class="us" role="cell">Offline, in English</span></div>
         <div class="vs-row" role="row" style="--r:3"><b role="rowheader">Translation</b><span class="them" role="cell">Online</span><span class="us" role="cell">Offline packs</span></div>
-        <div class="vs-row" role="row" style="--r:4"><b role="rowheader">What it learns</b><span class="them" role="cell">Stored, often synced</span><span class="us" role="cell">Encrypted, never synced</span></div>
-        <div class="vs-row" role="row" style="--r:5"><b role="rowheader">Account</b><span class="them" role="cell">Often asks you to sign in</span><span class="us" role="cell">None needed</span></div>
-        <div class="vs-row" role="row" style="--r:6"><b role="rowheader">Source code</b><span class="them" role="cell">Closed</span><span class="us" role="cell">Open, GPL-3.0</span></div>      </div>
+        <div class="vs-row" role="row" style="--r:4"><b role="rowheader">Writing help</b><span class="them" role="cell">Often sent to a server</span><span class="us" role="cell">On your phone</span></div>
+        <div class="vs-row" role="row" style="--r:5"><b role="rowheader">What it learns</b><span class="them" role="cell">Stored, often synced</span><span class="us" role="cell">Encrypted, never synced</span></div>
+        <div class="vs-row" role="row" style="--r:6"><b role="rowheader">Account</b><span class="them" role="cell">Often asks you to sign in</span><span class="us" role="cell">None needed</span></div>
+        <div class="vs-row" role="row" style="--r:7"><b role="rowheader">Source code</b><span class="them" role="cell">Closed</span><span class="us" role="cell">Open, GPL-3.0</span></div>      </div>
     </div>
   </div>
 </section>
@@ -170,19 +171,21 @@
   </div>
 </section>
 
-<!-- ============ COMING: IMAGES ============ -->
-<section class="wrap sec" style="padding-top:20px">
-  <div class="coming">
+<!-- ============ WRITING HELP ============ -->
+<section id="writing" class="wrap sec" style="padding-top:20px">
+  <div class="duo">
     <div class="in-view" style="display:grid;gap:24px;justify-items:start">
-      <div class="kicker soon"><i></i>Coming in a later update</div>
-      <h2 class="h h2">Pictures, made on your <em>phone.</em></h2>
-      <p class="lead">A later update adds offline image generation: describe a picture and BooBoard makes it right on your phone, with Stable Diffusion 1.5 or fine-tuned models in an optional pack. Like everything in BooBoard, it will work offline.</p>
-      <p style="font-size:14.5px;color:var(--muted);margin:0">Not available yet. The picture here is an animation of the idea, not real output.</p>
+      <div class="kicker"><i></i>New in version 1.9</div>
+      <h2 class="h h2">Write it better, <em>offline.</em></h2>
+      <p class="lead">Tap the sparkle in the keyboard and BooBoard fixes the sentence you're typing, then offers it in five styles: professional, friendly, playful, clearer and shorter. A small language model (Qwen3 0.6B, tuned for BooBoard) does it right on your phone. Nothing you write is sent anywhere.</p>
+      <p style="font-size:14.5px;color:var(--muted);margin:0">Needs the writing-help pack (382 MB, a one-time download) and a 64-bit phone. Works best in English. Your text changes only when you pick a version.</p>
     </div>
-    <div class="canvas-card dashed in-view" aria-hidden="true">
-      <div class="prompt">“a small black ghost on <em>lime</em> paper”</div>
-      <canvas id="gen" width="192" height="192"></canvas>
-      <div class="bar"><span id="genStep">Step 0 / 24</span><span>On this phone · offline</span></div>
+    <div class="fix-card in-view" role="img" aria-label="Example: &quot;she dont like going to school on monday&quot; becomes &quot;She doesn't like going to school on Monday.&quot;">
+      <div class="fix-in">she dont like going to school on monday</div>
+      <div class="fix-row best" style="--n:0"><small>Fixed</small>She doesn't like going to school on Monday.</div>
+      <div class="fix-row" style="--n:1"><small>Friendly</small>Hey, she doesn't like going to school on Monday. Ugh!</div>
+      <div class="fix-row" style="--n:2"><small>Clearer</small>She does not like going to school on Monday.</div>
+      <div class="bar"><span>Fix + rewrite</span><span>On this phone · offline</span></div>
     </div>
   </div>
 </section>

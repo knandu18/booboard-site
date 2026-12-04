@@ -278,40 +278,6 @@ const pill = ([h, n], i) => `<span class="hello ${i % 5 === 2 ? 'dark' : ''}"><b
 const half = Math.ceil(HELLO.length / 2);
 document.getElementById('mq1').innerHTML = [0, 1].map(() => HELLO.slice(0, half).map(pill).join('')).join('');
 document.getElementById('mq2').innerHTML = [0, 1].map(() => HELLO.slice(half).map((x, i) => pill(x, i + 1)).join('')).join('');
-/* ---------- coming: "denoise" canvas (an animation of the idea) ---------- */
-const gen = document.getElementById('gen'), gctx = gen.getContext('2d'), genStep = document.getElementById('genStep');
-const N = 192, target = (() => {
-  const c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d');
-  const bg = x.createRadialGradient(N * .5, N * .4, 10, N * .5, N * .5, N * .75); bg.addColorStop(0, '#EEFBB8'); bg.addColorStop(1, '#D3EA74'); x.fillStyle = bg; x.fillRect(0, 0, N, N);
-  x.save(); x.translate(N * .5 - 50 * 1.15, 22); x.scale(1.15, 1.15);
-  x.fillStyle = 'rgba(22,16,21,.2)'; x.beginPath(); x.ellipse(50, 140, 30, 5, 0, 0, 7); x.fill();
-  const g = x.createRadialGradient(36, 30, 2, 40, 45, 90); g.addColorStop(0, '#4A4247'); g.addColorStop(.45, '#211B20'); g.addColorStop(1, '#0E0A0D');
-  x.fillStyle = g; x.fill(new Path2D(bodyPath(0, 0)));
-  x.fillStyle = '#E3F794'; for (const ex of [36, 64]) { x.beginPath(); x.ellipse(ex, 50, 9, 12.5, 0, 0, 7); x.fill(); }
-  x.fillStyle = 'rgba(255,255,255,.7)'; for (const ex of [33, 61]) { x.beginPath(); x.ellipse(ex, 45, 2.6, 3.4, 0, 0, 7); x.fill(); }
-  x.restore(); return x.getImageData(0, 0, N, N).data;
-})();
-const noise = new Float32Array(N * N * 3).map(() => Math.random() * 255);
-const img = gctx.createImageData(N, N);
-function drawGen(a) {
-  const d = img.data;
-  for (let i = 0, j = 0; i < d.length; i += 4, j += 3) {
-    const jit = (Math.random() - .5) * 60 * (1 - a);
-    d[i] = target[i] * a + (noise[j] + jit) * (1 - a); d[i + 1] = target[i + 1] * a + (noise[j + 1] + jit) * (1 - a); d[i + 2] = target[i + 2] * a + (noise[j + 2] + jit) * (1 - a); d[i + 3] = 255;
-  }
-  gctx.putImageData(img, 0, 0);
-}
-io.observe(gen);
-async function genLoop(g) {
-  try {
-    for (;;) {
-      for (let s = 0; s <= 24; s++) { const a = 1 - Math.pow(1 - s / 24, 2.2); drawGen(a); genStep.textContent = `Step ${s} / 24`; await wait(g, 160, gen); }
-      await wait(g, 2600, gen);
-      for (let k = 0; k < 12; k++) { noise.forEach((_, i) => { if (Math.random() < .3) noise[i] = Math.random() * 255; }); }
-    }
-  } catch (e) { if (e !== CANCEL) throw e; }
-}
-
 /* ---------- kinetic type: split headlines into masked words (and letters for one word) ---------- */
 function kinetic(h) {
   h.classList.add('kinetic');
@@ -402,8 +368,8 @@ const dlBoo = mountBoo(document.getElementById('dlBoo'), { size: 170 });
 function start() {
   GEN++;
   document.documentElement.classList.toggle('rm', RM());
-  if (RM()) { storyStatic(); drawGen(1); genStep.textContent = 'Step 24 / 24'; return; }
-  storyLoop(GEN); genLoop(GEN);
+  if (RM()) { storyStatic(); return; }
+  storyLoop(GEN);
 }
 mq.addEventListener('change', start);
 start();

@@ -264,15 +264,17 @@ section { position: relative; }
 .hello small { font-size: 14px; color: var(--muted); }
 .hello.dark { background: var(--ink); color: #fff; } .hello.dark small { color: rgba(255,255,255,.65); }
 
-/* coming: images */
-.coming { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
-.canvas-card { background: #fff; border-radius: 32px; padding: 18px; position: relative; }
-.canvas-card canvas { width: 100%; aspect-ratio: 1; border-radius: 20px; display: block; background: var(--lime); }
-.canvas-card .bar { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: var(--muted); padding: 12px 6px 2px; font-variant-numeric: tabular-nums; }
-.prompt { font-family: Fraunces; font-variation-settings: "SOFT" 100, "opsz" 36; font-size: 19px; padding: 4px 6px 12px; }
-.prompt em { font-style: italic; }
-.dashed { border: 2px dashed rgba(22,16,21,.3); }
-@media (max-width: 860px) { .coming { grid-template-columns: 1fr; } }
+/* writing help */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+.fix-card { background: #fff; border-radius: 32px; padding: 18px; display: grid; gap: 10px; }
+.fix-in { font-family: Fraunces; font-variation-settings: "SOFT" 100, "opsz" 36; font-size: 19px; padding: 4px 6px 8px; text-decoration: underline wavy rgba(22,16,21,.35) 1px; text-underline-offset: 6px; }
+.fix-row { background: var(--paper); border-radius: 20px; padding: 12px 16px 14px; font-size: 16.5px; line-height: 1.4; opacity: 0; transform: translateY(12px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--n) * 350ms + 600ms); }
+.fix-row.best { background: var(--lime); }
+.fix-row small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.fix-card.is-in .fix-row { opacity: 1; transform: none; }
+.fix-card .bar { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: var(--muted); padding: 4px 6px 2px; }
+html.rm .fix-row { opacity: 1 !important; transform: none !important; }
+@media (max-width: 860px) { .duo { grid-template-columns: 1fr; } }
 
 /* open source */
 .code { background: #221C21; border-radius: 24px; padding: 22px 14px; margin: 0; font: 500 14px/1.75 ui-monospace, "Cascadia Code", Consolas, monospace; color: rgba(244,242,234,.85); overflow-x: auto; white-space: pre; }
